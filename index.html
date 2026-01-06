@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faysal Sarker | Senior Frontend Architect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #00d1ff;
+            --bg: #020205;
+            --card: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #9ca3af;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg); color: #fff; overflow-x: hidden; }
+
+        /* Neural Background */
+        #particles-js { position: fixed; width: 100%; height: 100%; z-index: -1; }
+
+        /* 1. Header */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            backdrop-filter: blur(20px); z-index: 1000; border-bottom: 1px solid var(--border);
+        }
+        .logo { font-weight: 900; letter-spacing: 2px; color: var(--primary); font-size: 1.4rem; cursor: pointer; }
+        .nav-links a { color: #fff; text-decoration: none; margin-left: 25px; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; opacity: 0.6; }
+        .nav-links a:hover { opacity: 1; color: var(--primary); }
+
+        /* Global Section Styling */
+        section { padding: 120px 10%; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+        .label { color: var(--primary); letter-spacing: 8px; text-transform: uppercase; font-size: 0.7rem; margin-bottom: 20px; display: block; font-weight: 700; }
+        h2.title { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; margin-bottom: 60px; letter-spacing: -1px; }
+        h2.title span { color: var(--primary); }
+
+        /* 2. Hero Section */
+        .hero { text-align: center; }
+        .hero h1 { font-size: clamp(3rem, 12vw, 8rem); font-weight: 900; line-height: 0.85; margin-bottom: 30px; letter-spacing: -4px; }
+        .hero p { color: var(--text); max-width: 700px; margin: 0 auto; font-size: 1.2rem; }
+        
+        /* 3. About Section */
+        .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 50px; align-items: center; }
+        .about-text p { font-size: 1.1rem; color: var(--text); line-height: 1.8; margin-bottom: 20px; }
+        .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .stat-box { border-left: 2px solid var(--primary); padding-left: 20px; }
+        .stat-box h4 { font-size: 2rem; color: #fff; }
+        .stat-box p { font-size: 0.8rem; text-transform: uppercase; color: var(--primary); letter-spacing: 2px; }
+
+        /* 4. Experience Timeline */
+        .exp-container { border-left: 1px solid var(--border); padding-left: 40px; position: relative; }
+        .exp-item { margin-bottom: 60px; position: relative; }
+        .exp-item::before { content: ''; position: absolute; left: -46px; top: 5px; width: 10px; height: 10px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 15px var(--primary); }
+        .exp-item h3 { font-size: 1.5rem; margin-bottom: 5px; }
+        .exp-item span { color: var(--primary); font-size: 0.8rem; font-weight: bold; }
+
+        /* 5. Skills Grid */
+        .skills-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
+        .skill-item { background: var(--card); border: 1px solid var(--border); padding: 30px; border-radius: 20px; text-align: center; transition: 0.3s; cursor: pointer; }
+        .skill-item:hover { border-color: var(--primary); transform: translateY(-10px); background: rgba(0, 209, 255, 0.05); }
+        .skill-item i { font-size: 2.5rem; color: var(--primary); margin-bottom: 15px; display: block; }
+
+        /* 6. Bento Store (The Ecosystem) */
+        .bento-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 20px; }
+        .bento-card { background: var(--card); border: 1px solid var(--border); border-radius: 25px; padding: 30px; transition: 0.4s; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+        .bento-card:hover { border-color: var(--primary); transform: scale(1.02); }
+        .large { grid-column: span 2; grid-row: span 2; }
+        .medium { grid-column: span 2; }
+
+        /* 7. Contact CTA */
+        .cta-box { background: linear-gradient(rgba(0,209,255,0.1), transparent); border: 1px solid var(--border); border-radius: 40px; padding: 80px 40px; text-align: center; }
+        .btn { display: inline-block; margin-top: 30px; padding: 18px 50px; border: 1px solid var(--primary); color: var(--primary); text-decoration: none; font-weight: 700; letter-spacing: 3px; font-size: 11px; text-transform: uppercase; transition: 0.4s; cursor: pointer; background: transparent; }
+        .btn:hover { background: var(--primary); color: #000; box-shadow: 0 0 40px var(--primary); }
+
+        /* Footer */
+        footer { padding: 60px 10%; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; color: #444; font-size: 11px; letter-spacing: 2px; }
+
+        @media (max-width: 900px) {
+            .about-grid, .bento-grid { grid-template-columns: 1fr; }
+            .large, .medium { grid-column: span 1; grid-row: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <nav>
+        <div class="logo">FAYSAL.<span style="color:#fff">JS</span></div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#experience">Career</a>
+            <a href="#skills">Stack</a>
+            <a href="#vault">Vault</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <section id="hero" class="hero">
+        <span class="label">Senior Frontend Architect</span>
+        <h1>BUILDING<br>THE <span>BEYOND.</span></h1>
+        <p>Providing high-scalability web solutions with React, Next.js, and Enterprise WordPress. Every pixel is optimized, every line is architectural.</p>
+        <a href="#vault" class="btn">Launch Ecosystem</a>
+    </section>
+
+    <section id="about">
+        <span class="label">Identity</span>
+        <h2 class="title">01. <span>Vision</span> & Core</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>I am Faysal Sarker, specializing in engineering high-performance interfaces. With 5+ years of experience, I bridge the gap between complex backend logic and pixel-perfect user experiences.</p>
+                <div class="about-stats">
+                    <div class="stat-box"><h4>5+</h4><p>Years Experience</p></div>
+                    <div class="stat-box"><h4>50+</h4><p>Enterprise Sites</p></div>
+                </div>
+            </div>
+            <div class="about-img" style="text-align: right; font-size: 8rem; opacity: 0.1;">
+                <i class="fa fa-microchip"></i>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <span class="label">Professional Trajectory</span>
+        <h2 class="title">02. Career <span>Missions</span></h2>
+        <div class="exp-container">
+            <div class="exp-item">
+                <h3>Senior Frontend Developer</h3>
+                <span>SHABIP STACK | 2022 - PRESENT</span>
+                <p style="color: var(--text); margin-top: 10px;">Developing multi-tenant Next.js apps. Managing complex state with Redux/Zustand and optimizing LCP for global brands.</p>
+            </div>
+            <div class="exp-item">
+                <h3>Full-Stack WordPress Architect</h3>
+                <span>FREELANCE / AGENCIES | 2019 - 2022</span>
+                <p style="color: var(--text); margin-top: 10px;">Designed custom themes using ACF Pro and Elementor. Built headless CMS architectures for high-traffic news portals.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <span class="label">Tech Stack</span>
+        <h2 class="title">03. Core <span>Competencies</span></h2>
+        <div class="skills-container">
+            <div class="skill-item"><i class="fab fa-react"></i><p>Next.js / React</p></div>
+            <div class="skill-item"><i class="fab fa-wordpress"></i><p>WordPress</p></div>
+            <div class="skill-item"><i class="fab fa-js"></i><p>TypeScript</p></div>
+            <div class="skill-item"><i class="fa fa-wind"></i><p>Tailwind CSS</p></div>
+            <div class="skill-item"><i class="fa fa-database"></i><p>SQL / Firebase</p></div>
+            <div class="skill-item"><i class="fab fa-figma"></i><p>UI Design</p></div>
+        </div>
+    </section>
+
+    <section id="vault">
+        <span class="label">The Ecosystem</span>
+        <h2 class="title">04. Central <span>Vault</span></h2>
+
+        
+
+        <div class="bento-grid">
+            <div class="bento-card large">
+                <i class="fa fa-code-branch" style="font-size: 2rem; color: var(--primary);"></i>
+                <h3>Production Archive</h3>
+                <p>A categorized store of my 50+ real-world projects, filtered by tech-stack and industry.</p>
+                <a href="#" class="btn" style="width: fit-content; padding: 10px 20px; font-size: 10px;">Enter Archive</a>
+            </div>
+            <div class="bento-card">
+                <i class="fa fa-book-open"></i>
+                <h3>Dev Blog</h3>
+                <p>Technical articles & tutorials on Web Vitals.</p>
+            </div>
+            <div class="bento-card" style="border-color: #2ecc71;">
+                <h4 style="color: #2ecc71; font-size: 10px;">ACTIVE SYSTEM</h4>
+                <h3>AI Lab</h3>
+                <p>Experimental UI tools built with tRPC.</p>
+            </div>
+            <div class="bento-card medium">
+                <h3>Open Source Hub</h3>
+                <p>Check my latest GitHub contributions and NPM packages.</p>
+                <div style="display: flex; gap: 10px; margin-top: 10px;"><i class="fab fa-github"></i> <i class="fab fa-npm"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="cta-box">
+            <span class="label">Final Protocol</span>
+            <h2 style="font-size: 3rem; font-weight: 800; margin-bottom: 20px;">Ready for the <span>Next Level?</span></h2>
+            <p style="color: var(--text);">Open for technical consultations and architectural roles.</p>
+            <a href="mailto:faysal@dev.com" class="btn">Initiate Connection</a>
+        </div>
+    </section>
+
+    <footer>
+        <div>FAYSAL SARKER &copy; 2026</div>
+        <div>STAY UPDATED: <a href="#" style="color:#fff; margin-left: 10px;">LINKEDIN</a> <a href="#" style="color:#fff; margin-left: 10px;">GITHUB</a></div>
+    </footer>
+
+    <script>
+        // Particles Neural background
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 100 },
+                "color": { "value": "#00d1ff" },
+                "opacity": { "value": 0.3 },
+                "size": { "value": 1.5 },
+                "line_linked": { "enable": true, "distance": 180, "color": "#00d1ff", "opacity": 0.1, "width": 1 },
+                "move": { "enable": true, "speed": 1 }
+            }
+        });
+
+        // 3D Card Animation
+        const bentoCards = document.querySelectorAll('.bento-card, .skill-item');
+        bentoCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rotateX = (rect.height / 2 - y) / 15;
+                const rotateY = (x - rect.width / 2) / 15;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+            });
+        });
+    </script>
+</body>
+</html>
